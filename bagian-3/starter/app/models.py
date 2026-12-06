@@ -1,10 +1,13 @@
-from sqlalchemy import String
+from typing import Optional
+from sqlalchemy import Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
-from .database import Base
+from app.database import Base
 
 class Matkul(Base):
     __tablename__ = "matkul"
+
     id: Mapped[int] = mapped_column(primary_key=True)
-    kode: Mapped[str] = mapped_column(String(12), unique=True)
-    nama: Mapped[str]
-    sks: Mapped[int]
+    kode: Mapped[str] = mapped_column(String(15), unique=True, nullable=False)
+    nama: Mapped[str] = mapped_column(String(100), nullable=False)
+    sks: Mapped[int] = mapped_column(Integer, nullable=False)
+    deskripsi: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
