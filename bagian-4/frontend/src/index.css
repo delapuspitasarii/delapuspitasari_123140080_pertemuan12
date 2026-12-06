@@ -1,0 +1,391 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg-app: #f7f1e8;
+  --bg-header: #2c1e16;
+  --bg-card: #fdfbf7;
+  
+  --brown-dark: #5c3d2e;
+  --brown-accent: #a67c52;
+  --brown-accent-hover: #8c643f;
+  --beige-border: #e6d5c1;
+  --beige-soft: #f0e2d3;
+  
+  --text-title: #2c1e16;
+  --text-body: #4a372c;
+  --text-muted: #8c7363;
+  --text-light: #f7f1e8;
+  
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+  
+  --shadow-sm: 0 2px 8px rgba(44, 30, 22, 0.04);
+  --shadow-md: 0 10px 25px rgba(44, 30, 22, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-body);
+  line-height: 1.6;
+}
+
+#root, .kerangka {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#header-utama, header, .kepala {
+  background-color: var(--bg-header) !important;
+  padding: 1rem 3rem !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  border-bottom: 1px solid rgba(230, 213, 193, 0.15);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+#header-utama h1, header h1, .kepala h1 {
+  font-size: 1.25rem !important;
+  font-weight: 800 !important;
+  color: var(--text-light) !important;
+  margin: 0 !important;
+  letter-spacing: -0.01em;
+}
+
+nav {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  padding: 0.35rem !important;
+  border-radius: var(--radius-pill) !important;
+  display: flex !important;
+  gap: 0.3rem !important;
+  border: 1px solid rgba(230, 213, 193, 0.15);
+}
+
+nav a, nav button {
+  color: #cbbab0 !important;
+  text-decoration: none !important;
+  padding: 0.5rem 1.25rem !important;
+  border-radius: var(--radius-pill) !important;
+  font-weight: 600 !important;
+  font-size: 0.88rem !important;
+}
+
+nav a:hover {
+  color: var(--text-light) !important;
+}
+
+nav a.active, nav button.active {
+  background-color: var(--brown-accent) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(166, 124, 82, 0.35);
+}
+
+#konton-utama, main, .isi {
+  max-width: 960px !important;
+  width: 90% !important;
+  margin: 2.5rem auto !important;
+  flex: 1;
+}
+
+h1, h2 {
+  font-size: 2rem !important;
+  font-weight: 800 !important;
+  color: var(--text-title) !important;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem !important;
+}
+
+.alat-koleksi {
+  background: #fdfbf7 !important;
+  padding: 1.25rem 1.5rem !important;
+  border-radius: 16px !important;
+  border: 1px solid #e6d5c1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 1.25rem !important;
+  width: 100% !important;
+  box-shadow: 0 2px 8px rgba(44, 30, 22, 0.04) !important;
+  margin-bottom: 2rem !important;
+  box-sizing: border-box !important;
+}
+
+.alat-koleksi input[type="text"],
+.alat-koleksi input {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  padding: 0.75rem 1.25rem !important;
+  border: 1.5px solid #e6d5c1 !important;
+  border-radius: 10px !important;
+  font-size: 0.95rem !important;
+  font-family: inherit !important;
+  background-color: #ffffff !important;
+  color: #4a372c !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+}
+
+.alat-koleksi input[type="text"]:focus {
+  border-color: #a67c52 !important;
+  box-shadow: 0 0 0 3px rgba(166, 124, 82, 0.2) !important;
+}
+
+.alat-koleksi select {
+  flex: 0 0 220px !important;
+  width: 220px !important;
+  padding: 0.75rem 1.25rem !important;
+  border: 1.5px solid #e6d5c1 !important;
+  border-radius: 10px !important;
+  font-size: 0.95rem !important;
+  font-family: inherit !important;
+  background-color: #ffffff !important;
+  color: #4a372c !important;
+  outline: none !important;
+  cursor: pointer !important;
+  box-sizing: border-box !important;
+}
+
+.alat-koleksi select:focus {
+  border-color: #a67c52 !important;
+  box-shadow: 0 0 0 3px rgba(166, 124, 82, 0.2) !important;
+}
+
+.daftar-kartu, main section > div:has(article, .kartu-item) {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)) !important;
+  gap: 1.25rem !important;
+}
+
+.kartu-item, article {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--beige-border) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 1.35rem !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.kartu-item a, article a {
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  color: var(--brown-dark) !important;
+  text-decoration: none !important;
+}
+
+.halaman-tambah, main:has(form) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+form {
+  background: var(--bg-card);
+  padding: 2.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--beige-border);
+  width: 100%;
+  max-width: 540px !important; 
+  margin: 0 auto;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+form label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--brown-dark);
+  margin-top: 0.75rem;
+}
+
+button, input[type="submit"] {
+  background-color: var(--brown-accent) !important;
+  color: #ffffff !important;
+  border: none !important;
+  padding: 0.75rem 1.75rem !important;
+  border-radius: var(--radius-pill) !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  cursor: pointer !important;
+  margin-top: 1.25rem !important;
+  align-self: flex-start !important;
+}
+
+button:hover, input[type="submit"]:hover {
+  background-color: var(--brown-dark) !important;
+  transform: translateY(-1px);
+}
+
+.statistik-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.chart-card {
+  background: var(--bg-card);
+  padding: 1.75rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--beige-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.chart-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--brown-dark);
+  margin-bottom: 1.25rem;
+}
+
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-body);
+}
+
+.bar-track {
+  width: 100%;
+  height: 12px;
+  background-color: var(--beige-soft);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--brown-accent), var(--brown-dark));
+  border-radius: var(--radius-pill);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--beige-border);
+}
+
+th {
+  background-color: var(--beige-soft);
+  color: var(--brown-dark);
+  font-weight: 700;
+  text-align: left;
+  padding: 1rem 1.25rem;
+}
+
+td {
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--beige-border);
+}
+
+.tentang-card {
+  background: var(--bg-card);
+  padding: 2.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--beige-border);
+  box-shadow: var(--shadow-md);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.tentang-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.tentang-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--beige-soft);
+}
+
+.tentang-item:last-child {
+  border-bottom: none;
+}
+
+.tentang-label {
+  font-weight: 700;
+  color: var(--brown-dark);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.tentang-value {
+  font-weight: 600;
+  color: var(--text-body);
+  font-size: 1rem;
+}
+
+.tentang-badge {
+  background-color: var(--beige-soft);
+  color: var(--brown-dark);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.tentang-link {
+  color: var(--brown-accent);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.tentang-link:hover {
+  text-decoration: underline;
+}
+
+#footer-utama, footer, .kaki {
+  background-color: var(--bg-header) !important;
+  color: #cbbab0 !important;
+  text-align: center !important;
+  padding: 1.2rem !important;
+  font-size: 0.85rem !important;
+  margin-top: auto !important;
+}
