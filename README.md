@@ -20,19 +20,37 @@ delapuspitasari_123140080_pertemuan12/
 │   ├── schema.sql
 │   ├── seed.sql
 │   └── query.sql
-└── bagian-2/
+├── bagian-2/
+│   ├── bukti/
+│   │   ├── 1-select-matkul.png
+│   │   ├── 2-insert-commit.png
+│   │   └── 3-tanpa-commit.png
+│   └── starter/
+│       ├── app/
+│       │   ├── __init__.py
+│       │   ├── database.py
+│       │   └── models.py
+│       └── coba.py
+└── bagian-3/
     ├── bukti/
-    │   ├── 1-select-matkul.png
-    │   ├── 2-insert-commit.png
-    │   └── 3-tanpa-commit.png
+    │   ├── 1-alembic-init.png
+    │   ├── 2-migrasi-deskripsi.png
+    │   ├── 3-api-get-post.png
+    │   └── 4-uji-persistensi.png
     └── starter/
+        ├── alembic/
+        │   ├── versions/
+        │   │   ├── 8281c090a038_tabel_matkul.py
+        │   │   └── e2aadda65552_tambah_kolom_deskripsi.py
+        │   └── env.py
         ├── app/
         │   ├── __init__.py
         │   ├── database.py
-        │   └── models.py
-        └── coba.py
+        │   ├── main.py
+        │   ├── models.py
+        │   └── schemas.py
+        └── alembic.ini
 ```
-
 ---
 
 ## Bagian 1 — Dasar PostgreSQL & Relasi Tabel (KRS)
@@ -141,3 +159,44 @@ Menambahkan mata kuliah `IF25-21031` tanpa `db.commit()`. Data sempat muncul sem
 **Bukti Eksekusi:**
 
 ![Tanpa Commit Rollback](bagian-2/bukti/3-tanpa-commit.png)
+
+---
+
+## Bagian 3 — Alembic dan Akses PostgreSQL dari FastAPI
+
+### 1. Inisialisasi Alembic & Migrasi Awal Tabel `matkul`
+Menginisialisasi Alembic (`alembic init alembic`), menghubungkan `alembic/env.py` dengan `DATABASE_URL` dari `.env` serta `Base.metadata` dari `app.models`, membuat revisi awal (`8281c090a038_tabel_matkul.py`), lalu menandainya sebagai baseline dengan `alembic stamp head`.
+
+- **File:** `bagian-3/starter/alembic.ini`, `bagian-3/starter/alembic/env.py`, `bagian-3/starter/alembic/versions/8281c090a038_tabel_matkul.py`
+- **Bukti Eksekusi:**
+
+![Inisialisasi Alembic](bagian-3/bukti/1-alembic-init.png)
+
+---
+
+### 2. Penambahan Kolom `deskripsi` & Migrasi Alembic (`upgrade head`)
+Menambahkan kolom opsional `deskripsi` (`Text`, `nullable=True`) pada model `Matkul`, membuat skrip migrasi otomatis (`e2aadda65552_tambah_kolom_deskripsi.py`), membersihkan perintah `drop_table` tabel lain yang ikut terdeteksi, lalu menjalankan `alembic upgrade head`.
+
+- **File:** `bagian-3/starter/app/models.py`, `bagian-3/starter/alembic/versions/e2aadda65552_tambah_kolom_deskripsi.py`
+- **Bukti Eksekusi:**
+
+![Migrasi Kolom Deskripsi](bagian-3/bukti/2-migrasi-deskripsi.png)
+
+---
+
+### 3. Integrasi Endpoint `GET /matkul` & `POST /matkul` ke PostgreSQL
+Mengganti penyimpanan *in-memory* list menjadi koneksi langsung ke PostgreSQL menggunakan SQLAlchemy `Session` (`Depends(get_db)`) pada endpoint `GET /matkul` dan `POST /matkul`.
+
+- **File:** `bagian-3/starter/app/main.py`, `bagian-3/starter/app/schemas.py`
+- **Bukti Eksekusi:**
+
+![Endpoint GET dan POST Matkul](bagian-3/bukti/3-api-get-post.png)
+
+---
+
+### 4. Uji Tambah Data & Persistensi Lewat Swagger `/docs`
+Menambahkan data mata kuliah baru (`IF25-22030` — *Kecerdasan Buatan*) lengkap dengan kolom `deskripsi` melalui `POST /matkul` (`201 Created`), lalu mematikan dan menyalakan ulang server FastAPI untuk membuktikan data tetap tersimpan permanen di PostgreSQL (`id: 9`) saat diakses lewat `GET /matkul`.
+
+- **Bukti Eksekusi:**
+
+![Uji Persistensi Data](bagian-3/bukti/4-uji-persistensi.png)
