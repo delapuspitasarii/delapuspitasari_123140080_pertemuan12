@@ -31,25 +31,60 @@ delapuspitasari_123140080_pertemuan12/
 │       │   ├── database.py
 │       │   └── models.py
 │       └── coba.py
-└── bagian-3/
+├── bagian-3/
+│   ├── bukti/
+│   │   ├── 1-alembic-init.png
+│   │   ├── 2-migrasi-deskripsi.png
+│   │   ├── 3-api-get-post.png
+│   │   └── 4-uji-persistensi.png
+│   └── starter/
+│       ├── alembic/
+│       │   ├── versions/
+│       │   │   ├── 8281c090a038_tabel_matkul.py
+│       │   │   └── e2aadda65552_tambah_kolom_deskripsi.py
+│       │   └── env.py
+│       ├── app/
+│       │   ├── __init__.py
+│       │   ├── database.py
+│       │   ├── main.py
+│       │   ├── models.py
+│       │   └── schemas.py
+│       └── alembic.ini
+└── bagian-4/
+    ├── backend/
+    │   ├── alembic/
+    │   │   ├── versions/
+    │   │   │   └── 0b59fac55ff4_create_kategori_and_buku_tables.py
+    │   │   └── env.py
+    │   ├── app/
+    │   │   ├── __init__.py
+    │   │   ├── database.py
+    │   │   ├── main.py
+    │   │   ├── models.py
+    │   │   ├── schemas.py
+    │   │   └── seed.py
+    │   ├── alembic.ini
+    │   └── requirements.txt
     ├── bukti/
-    │   ├── 1-alembic-init.png
-    │   ├── 2-migrasi-deskripsi.png
-    │   ├── 3-api-get-post.png
-    │   └── 4-uji-persistensi.png
-    └── starter/
-        ├── alembic/
-        │   ├── versions/
-        │   │   ├── 8281c090a038_tabel_matkul.py
-        │   │   └── e2aadda65552_tambah_kolom_deskripsi.py
-        │   └── env.py
-        ├── app/
-        │   ├── __init__.py
-        │   ├── database.py
-        │   ├── main.py
-        │   ├── models.py
-        │   └── schemas.py
-        └── alembic.ini
+    │   ├── 1-skema-tabel.png
+    │   ├── 2-api-crud-docs.png
+    │   ├── 3-frontend-terhubung-api.png
+    │   └── 4-uji-restart-server.png
+    ├── frontend/
+    │   ├── public/
+    │   ├── src/
+    │   │   ├── components/
+    │   │   ├── context/
+    │   │   │   ├── koleksiContext.js
+    │   │   │   └── KoleksiProvider.jsx
+    │   │   ├── hooks/
+    │   │   ├── pages/
+    │   │   ├── App.jsx
+    │   │   └── main.jsx
+    │   ├── index.html
+    │   ├── package.json
+    │   └── vite.config.js
+    └── schema.sql
 ```
 ---
 
@@ -200,3 +235,45 @@ Menambahkan data mata kuliah baru (`IF25-22030` — *Kecerdasan Buatan*) lengkap
 - **Bukti Eksekusi:**
 
 ![Uji Persistensi Data](bagian-3/bukti/4-uji-persistensi.png)
+
+
+---
+
+## Bagian 4 — Basis Data untuk Website UTS (Rak Buku Pribadi)
+
+### 1. Perancangan Skema Database & Migrasi Alembic (`uts_buku`)
+Merancang dua tabel berelasi satu-ke-banyak (*one-to-many*) pada database PostgreSQL `uts_buku`, yaitu tabel `kategori` dan `buku` (dengan *foreign key* `kategori_id` dan aturan `ON DELETE RESTRICT`), memetakannya ke model SQLAlchemy, serta menjalankan migrasi Alembic (`alembic upgrade head`).
+
+- **File:** `bagian-4/schema.sql`, `bagian-4/backend/app/database.py`, `bagian-4/backend/app/models.py`, `bagian-4/backend/alembic/versions/0b59fac55ff4_create_kategori_and_buku_tables.py`
+- **Bukti Eksekusi:**
+
+![Skema Tabel UTS](bagian-4/bukti/1-skema-tabel.png)
+
+---
+
+### 2. Pengisian Data Awal (`seed.py`) & API CRUD FastAPI
+Mengisi data awal 4 kategori dan 6 buku koleksi UTS melalui skrip idempoten `app/seed.py`, serta membangun *endpoint* REST API lengkap (`GET`, `POST`, `PUT`, `DELETE` untuk `/api/buku` dan `/api/kategori`) lengkap dengan validasi Pydantic dan konfigurasi CORS untuk frontend React.
+
+- **File:** `bagian-4/backend/app/seed.py`, `bagian-4/backend/app/schemas.py`, `bagian-4/backend/app/main.py`
+- **Bukti Eksekusi:**
+
+![API CRUD Docs](bagian-4/bukti/2-api-crud-docs.png)
+
+---
+
+### 3. Integrasi Frontend React UTS ke Backend FastAPI
+Mengganti mekanisme penyimpanan `localStorage` pada `KoleksiProvider.jsx` menjadi pemanggilan `fetch` ke API FastAPI (`http://127.0.0.1:8000/api/buku` dan `/api/kategori`), lalu menguji penambahan buku baru (*Si Buta dari Gua Hantu*) langsung dari antarmuka website UTS.
+
+- **File:** `bagian-4/frontend/src/context/KoleksiProvider.jsx`
+- **Bukti Eksekusi:**
+
+![Frontend Terhubung ke API](bagian-4/bukti/3-frontend-terhubung-api.png)
+
+---
+
+### 4. Uji Persistensi Data Setelah Server Backend di-Restart
+Mematikan dan menyalakan ulang server backend `uvicorn` (`Shutting down` hingga `Application startup complete`), memastikan `localStorage` pada browser (`http://localhost:5173`) dalam keadaan kosong, lalu melakukan *refresh* halaman Koleksi untuk membuktikan data buku tetap tersimpan permanen di PostgreSQL.
+
+- **Bukti Eksekusi:**
+
+![Uji Persistensi Restart Server](bagian-4/bukti/4-uji-restart-server.png)
