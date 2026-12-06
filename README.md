@@ -105,18 +105,17 @@ Menghitung akumulasi SKS yang diambil setiap mahasiswa pada semester 3 menggunak
 ![Having SKS](bagian-1/bukti/4-having-sks.png)
 
 ---
-
 ## Bagian 2 — SQLAlchemy: Tabel Menjadi Class
 
-### 1. Melengkapi `database.py` dan Model `Matkul`
-Membuat koneksi ke database PostgreSQL di file `bagian-2/starter/app/database.py` menggunakan `create_engine` dan `DeclarativeBase`, dengan `DATABASE_URL` yang disimpan aman di dalam file `.env` (tidak ikut ter-commit karena sudah dimasukkan ke `.gitignore`). Selain itu, membuat class `Matkul` pada `bagian-2/starter/app/models.py` yang mewarisi `Base` dan memetakan tabel `matkul` beserta kolom `id`, `kode`, `nama`, dan `sks` menggunakan gaya SQLAlchemy 2.0 (`Mapped` dan `mapped_column`).
+### 1. Koneksi Database & Model `Matkul`
+Menghubungkan PostgreSQL lewat `create_engine` di `database.py` (kredensial disimpan di `.env` dan di-ignore Git), lalu memetakan tabel `matkul` menjadi class `Matkul` di `models.py`.
 
 **File:** `bagian-2/starter/app/database.py`, `bagian-2/starter/app/models.py`
 
 ---
 
-### 2. Menampilkan Mata Kuliah Ber-SKS 3 Urut Nama (`coba.py`)
-Menulis script di `bagian-2/starter/coba.py` memakai `Session(engine)` dengan query `select(Matkul).where(Matkul.sks == 3).order_by(Matkul.nama)` untuk mencetak seluruh mata kuliah dengan bobot 3 SKS secara terurut berdasarkan abjad nama.
+### 2. Query Mata Kuliah SKS 3 Urut Nama
+Menampilkan mata kuliah dengan bobot 3 SKS yang diurutkan berdasarkan nama menggunakan `select(Matkul).where(Matkul.sks == 3).order_by(Matkul.nama)`.
 
 **File:** `bagian-2/starter/coba.py`
 **Bukti Eksekusi:**
@@ -125,10 +124,8 @@ Menulis script di `bagian-2/starter/coba.py` memakai `Session(engine)` dengan qu
 
 ---
 
-### 3. Menambah Satu Mata Kuliah dan Menjalankannya Dua Kali
-Menambahkan satu data mata kuliah baru (`IF25-21030` — Kecerdasan Artifisial Lanjut, 3 SKS) menggunakan `db.add()`, `db.commit()`, dan `db.refresh()`.
-
-**Penjelasan:** Saat program dijalankan pertama kali, data berhasil masuk dengan `id: 6` karena `db.commit()` mengirimkan perintah `INSERT` dan menyimpannya secara permanen ke dalam database PostgreSQL. Ketika program dijalankan kedua kalinya, muncul error `UniqueViolation` / `IntegrityError` pada constraint `matkul_kode_key` karena data mata kuliah dari eksekusi pertama tetap tersimpan di database sehingga kode `IF25-21030` terdeteksi duplikat.
+### 3. Tambah Data dengan `db.commit()` & Uji Dua Kali
+Menambahkan mata kuliah baru (`IF25-21030`) dengan `db.commit()`. Eksekusi pertama berhasil menyimpan data permanen (`id: 6`), sedangkan eksekusi kedua memunculkan error `UniqueViolation` karena kode mata kuliah sudah tersimpan di database.
 
 **File:** `bagian-2/starter/coba.py`
 **Bukti Eksekusi:**
@@ -137,10 +134,8 @@ Menambahkan satu data mata kuliah baru (`IF25-21030` — Kecerdasan Artifisial L
 
 ---
 
-### 4. Menghapus `db.commit()` dan Mengamati Hasilnya
-Mengubah kode mata kuliah menjadi `IF25-21031` (Sistem Terdistribusi) lalu menghapus baris `db.commit()` sebelum menjalankan ulang `coba.py`.
-
-**Yang terjadi:** Program tetap berjalan lancar tanpa error dan data baru sempat tampil di output `SELECT` dalam session tersebut karena proses *auto-flush*. Namun setelah dicek ulang dengan membuka session baru ke database, data `IF25-21031` tidak ada di tabel `matkul` karena saat blok `with Session(engine) as db:` ditutup tanpa `db.commit()`, SQLAlchemy otomatis melakukan *rollback* dan membatalkan transaksi.
+### 4. Hapus `db.commit()` (Perilaku Rollback)
+Menambahkan mata kuliah `IF25-21031` tanpa `db.commit()`. Data sempat muncul sementara saat `SELECT` di session yang sama, tetapi otomatis di-*rollback* ketika session ditutup sehingga tidak tersimpan di PostgreSQL.
 
 **File:** `bagian-2/starter/coba.py`
 **Bukti Eksekusi:**
