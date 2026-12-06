@@ -106,27 +106,43 @@ Menghitung akumulasi SKS yang diambil setiap mahasiswa pada semester 3 menggunak
 
 ---
 
-
 ## Bagian 2 — SQLAlchemy: Tabel Menjadi Class
 
 ### 1. Melengkapi `database.py` dan Model `Matkul`
-- Membuat koneksi ke database PostgreSQL di file `bagian-2/starter/app/database.py` menggunakan `create_engine` dan `DeclarativeBase`, dengan `DATABASE_URL` yang disimpan aman di dalam file `.env` (tidak ikut ter-commit karena sudah dimasukkan ke `.gitignore`).
-- Membuat class `Matkul` pada `bagian-2/starter/app/models.py` yang mewarisi `Base` dan memetakan tabel `matkul` beserta kolom `id`, `kode`, `nama`, dan `sks` menggunakan gaya SQLAlchemy 2.0 (`Mapped` dan `mapped_column`).
-- **File:** `bagian-2/starter/app/database.py`, `bagian-2/starter/app/models.py`
+Membuat koneksi ke database PostgreSQL di file `bagian-2/starter/app/database.py` menggunakan `create_engine` dan `DeclarativeBase`, dengan `DATABASE_URL` yang disimpan aman di dalam file `.env` (tidak ikut ter-commit karena sudah dimasukkan ke `.gitignore`). Selain itu, membuat class `Matkul` pada `bagian-2/starter/app/models.py` yang mewarisi `Base` dan memetakan tabel `matkul` beserta kolom `id`, `kode`, `nama`, dan `sks` menggunakan gaya SQLAlchemy 2.0 (`Mapped` dan `mapped_column`).
+
+**File:** `bagian-2/starter/app/database.py`, `bagian-2/starter/app/models.py`
+
+---
 
 ### 2. Menampilkan Mata Kuliah Ber-SKS 3 Urut Nama (`coba.py`)
-- Menulis script di `bagian-2/starter/coba.py` memakai `Session(engine)` dengan query `select(Matkul).where(Matkul.sks == 3).order_by(Matkul.nama)` untuk mencetak seluruh mata kuliah dengan bobot 3 SKS secara terurut berdasarkan abjad nama.
-- **File:** `bagian-2/starter/coba.py`
-- **Bukti:** `bagian-2/bukti/1-select-matkul.png`
+Menulis script di `bagian-2/starter/coba.py` memakai `Session(engine)` dengan query `select(Matkul).where(Matkul.sks == 3).order_by(Matkul.nama)` untuk mencetak seluruh mata kuliah dengan bobot 3 SKS secara terurut berdasarkan abjad nama.
+
+**File:** `bagian-2/starter/coba.py`
+**Bukti Eksekusi:**
+
+![Select Matkul SKS 3](bagian-2/bukti/1-select-matkul.png)
+
+---
 
 ### 3. Menambah Satu Mata Kuliah dan Menjalankannya Dua Kali
-- Menambahkan satu data mata kuliah baru (`IF25-21030` — Kecerdasan Artifisial Lanjut, 3 SKS) menggunakan `db.add()`, `db.commit()`, dan `db.refresh()`.
-- **Penjelasan:** Saat program dijalankan pertama kali, data berhasil masuk dengan `id: 6` karena `db.commit()` mengirimkan perintah `INSERT` dan menyimpannya secara permanen ke dalam database PostgreSQL. Ketika program dijalankan kedua kalinya, muncul error `UniqueViolation` / `IntegrityError` pada constraint `matkul_kode_key` karena data mata kuliah dari eksekusi pertama tetap tersimpan di database sehingga kode `IF25-21030` terdeteksi duplikat.
-- **File:** `bagian-2/starter/coba.py`
-- **Bukti:** `bagian-2/bukti/2-insert-commit.png`
+Menambahkan satu data mata kuliah baru (`IF25-21030` — Kecerdasan Artifisial Lanjut, 3 SKS) menggunakan `db.add()`, `db.commit()`, dan `db.refresh()`.
+
+**Penjelasan:** Saat program dijalankan pertama kali, data berhasil masuk dengan `id: 6` karena `db.commit()` mengirimkan perintah `INSERT` dan menyimpannya secara permanen ke dalam database PostgreSQL. Ketika program dijalankan kedua kalinya, muncul error `UniqueViolation` / `IntegrityError` pada constraint `matkul_kode_key` karena data mata kuliah dari eksekusi pertama tetap tersimpan di database sehingga kode `IF25-21030` terdeteksi duplikat.
+
+**File:** `bagian-2/starter/coba.py`
+**Bukti Eksekusi:**
+
+![Insert Commit Dua Kali](bagian-2/bukti/2-insert-commit.png)
+
+---
 
 ### 4. Menghapus `db.commit()` dan Mengamati Hasilnya
-- Mengubah kode mata kuliah menjadi `IF25-21031` (Sistem Terdistribusi) lalu menghapus baris `db.commit()` sebelum menjalankan ulang `coba.py`.
-- **Yang terjadi:** Program tetap berjalan lancar tanpa error dan data baru sempat tampil di output `SELECT` dalam session tersebut karena proses *auto-flush*. Namun setelah dicek ulang dengan membuka session baru ke database, data `IF25-21031` tidak ada di tabel `matkul` karena saat blok `with Session(engine) as db:` ditutup tanpa `db.commit()`, SQLAlchemy otomatis melakukan *rollback* dan membatalkan transaksi.
-- **File:** `bagian-2/starter/coba.py`
-- **Bukti:** `bagian-2/bukti/3-tanpa-commit.png`
+Mengubah kode mata kuliah menjadi `IF25-21031` (Sistem Terdistribusi) lalu menghapus baris `db.commit()` sebelum menjalankan ulang `coba.py`.
+
+**Yang terjadi:** Program tetap berjalan lancar tanpa error dan data baru sempat tampil di output `SELECT` dalam session tersebut karena proses *auto-flush*. Namun setelah dicek ulang dengan membuka session baru ke database, data `IF25-21031` tidak ada di tabel `matkul` karena saat blok `with Session(engine) as db:` ditutup tanpa `db.commit()`, SQLAlchemy otomatis melakukan *rollback* dan membatalkan transaksi.
+
+**File:** `bagian-2/starter/coba.py`
+**Bukti Eksekusi:**
+
+![Tanpa Commit Rollback](bagian-2/bukti/3-tanpa-commit.png)
